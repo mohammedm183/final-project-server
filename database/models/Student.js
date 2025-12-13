@@ -15,6 +15,27 @@ const Student = db.define("student", {
   lastname: {
     type: Sequelize.STRING,
     allowNull: false
+  },
+
+  email: {
+    type: Sequelize.STRING,
+    allowNull: false,
+    validate: {
+      isEmail: true
+    }
+  },
+
+  imageUrl: {
+    type: Sequelize.TEXT,
+    defaultValue: "https://via.placeholder.com/150"
+  },
+
+  gpa: {
+    type: Sequelize.FLOAT,
+    validate: {
+      min: 0,
+      max: 4
+    }
   }
 });
 

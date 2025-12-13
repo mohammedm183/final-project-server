@@ -31,6 +31,7 @@ const syncDatabase = async () => {
 }
 
 /* SET UP EXPRESS APPLICATION */
+const cors = require('cors');
 // Import Express application
 const express = require("express");
 // Create an Express application called "app"
@@ -44,6 +45,7 @@ const apiRouter = require('./routes/index');
 // Create a function to configure the Express application
 const configureApp = async () => {
   // Middleware to handle request data and response
+  app.use(cors());
   app.use(express.json());  // Set up Express to parse JSON requests and generate JSON responses
   app.use(express.urlencoded({ extended: false }));  // Express to parse requests encoded in URL format and querystring
 

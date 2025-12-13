@@ -37,15 +37,7 @@ router.get('/:id', ash(async(req, res) => {
   res.status(200).json(campus);  // Status code 200 OK - request succeeded
 }));
 
-/* DELETE CAMPUS */
-router.delete('/:id', ash(async(req, res) => {
-  await Campus.destroy({
-    where: {
-      id: req.params.id
-    }
-  });
-  res.status(200).json("Deleted a campus!");
-}));
+
 
 /* ADD NEW CAMPUS */
 router.post('/', ash(async(req, res) => {
@@ -64,6 +56,29 @@ router.put('/:id', ash(async(req, res) => {
   let campus = await Campus.findByPk(req.params.id, {include: [Student]});  // Get the campus and its associated students
   res.status(201).json(campus);  // Status code 201 Created - successful creation of a resource
 }))
+
+// DELETE a campus by ID
+router.delete("/:id", async (req, res, next) => {
+  try {
+    const campusId = req.params.id;
+
+    // Un-enroll all students from this campus
+    await Student.update(
+      { campusId: null },
+      { where: { campusId } }
+    );
+
+    // Delete the campus itself
+    await Campus.destroy({
+      where: { id: campusId }
+    });
+
+    res.status(204).send();  // No content, successful delete
+  } catch (err) {
+    next(err);
+  }
+});
+
 
 // Export router, so that it can be imported to construct the apiRouter (app.js)
 module.exports = router;
